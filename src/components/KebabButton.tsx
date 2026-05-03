@@ -3,17 +3,10 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import icMore from "@/assets/common/ic-more.svg";
+import { PopDoverMenu } from "@/components/PopDoverMenu";
 import { useClickOutside } from "@/hooks/useClickOutside";
 
-import { PopDoverMenu } from "./PopDoverMenu";
-
-export function KebabButton({
-  dashboardId,
-  taskId,
-}: {
-  dashboardId: number;
-  taskId: string;
-}) {
+export function KebabButton() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -36,7 +29,7 @@ export function KebabButton({
       >
         <Image src={icMore} height={24} width={24} alt="더보기 아이콘" />
       </button>
-      {isOpen && <PopDoverMenu dashboardId={dashboardId} taskId={taskId} />}
+      {isOpen && <PopDoverMenu />}
     </div>
   );
 }

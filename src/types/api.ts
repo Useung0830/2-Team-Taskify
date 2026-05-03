@@ -67,10 +67,10 @@ export interface CreateCardRequest {
   imageUrl?: string;
 }
 
-export interface Assignee {
+interface Assignee {
   id: number;
   nickname: string;
-  profileImageUrl: string | null;
+  profileImageUrl: string;
 }
 
 export interface CreateCardResponse {
@@ -93,7 +93,11 @@ export interface Card {
   description: string;
   tags: string[];
   dueDate: string;
-  assignee: Assignee;
+  assignee: {
+    profileImageUrl: string;
+    nickname: string;
+    id: number;
+  };
   imageUrl: string;
   teamId: string;
   columnId: number;
@@ -130,7 +134,11 @@ export interface UpdateCardResponse {
   description: string;
   tags: string[];
   dueDate: string;
-  assignee: Assignee;
+  assignee: {
+    profileImageUrl: string;
+    nickname: string;
+    id: number;
+  };
   imageUrl: string;
   teamId: string;
   columnId: number;
@@ -144,11 +152,14 @@ export interface CardResponse {
   description: string;
   tags: string[];
   dueDate: string;
-  assignee: Assignee;
+  assignee: {
+    profileImageUrl: string;
+    nickname: string;
+    id: number;
+  };
   imageUrl: string;
   teamId: string;
   columnId: number;
-  dashboardId: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -343,12 +354,8 @@ export interface GetMemberListResponse {
 // [ APIResponse ] - API 응답 구조
 // ==========================================================
 
-export interface APISuccessResponse {
-  success: true;
-  data?: unknown;
-}
-export interface APIErrorResponse {
-  success: false;
+export interface APIResponse {
+  success: boolean;
   message: string;
 }
 
@@ -359,5 +366,3 @@ export interface ApiError {
     };
   };
 }
-
-export type APIResponse = APISuccessResponse | APIErrorResponse;

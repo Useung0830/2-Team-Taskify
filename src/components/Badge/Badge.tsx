@@ -1,11 +1,11 @@
-import { getRandomColor } from "@/utils/color";
+import { getTagColor } from "@/util/tags";
 
 interface Prop {
   children?: string;
 }
 
 export function Badge({ children = "" }: Prop) {
-  const colorClass = getRandomColor(children);
+  const colorClass = getTagColor(children);
 
   return (
     <div

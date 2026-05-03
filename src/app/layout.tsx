@@ -9,7 +9,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className="bg-background custom-scrollbar">
+      <body className="bg-background">
         {children}
         {modal}
       </body>
