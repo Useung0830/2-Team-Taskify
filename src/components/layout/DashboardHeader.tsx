@@ -4,11 +4,14 @@ import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState, useEffect } from "react";
 
-// data.ts가 배달하지 못하는 Member 타입을 원본 소스에서 직접 가져옵니다.
 import { Member } from "@/types/api";
-
 import iconSettings from "@/assets/common/ic-setting.svg";
 import iconShare from "@/assets/common/ic-user-plus.svg";
+
+interface DashboardHeaderProps {
+  members: Member[];
+  totalCount: number;
+}
 
 const PROFILE_COLOR_KEYS = [
   "profile-green",
@@ -20,11 +23,6 @@ const PROFILE_COLOR_KEYS = [
   "profile-orange",
 ];
 
-interface DashboardHeaderProps {
-  members: Member[];
-  totalCount: number;
-}
-
 export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
   const router = useRouter();
   const params = useParams();
@@ -34,7 +32,23 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
     setIsMounted(true);
   }, []);
 
-  const dashboardId = params?.dashboardId;
+  // 현재 주소의 [id] 값을 가져옵니다.
+  const dashboardId = params?.id;
+
+  // 관리 버튼: 대시보드 수정 페이지로 이동
+  const handleEditClick = () => {
+    if (dashboardId) {
+      router.push(`/dashboard/${dashboardId}/edit`);
+    }
+  };
+
+  // 공유 버튼: @editModal/invite 페이지를 띄우기 위한 경로로 이동
+  const handleInviteClick = () => {
+    if (dashboardId) {
+      // 폴더 구조에 따른 정확한 모달 호출 경로
+      router.push(`/dashboard/${dashboardId}/edit/invite`);
+    }
+  };
 
   const MAX_VISIBLE_MEMBERS = 4;
   const visibleMembers = (members || []).slice(0, MAX_VISIBLE_MEMBERS);
@@ -48,10 +62,6 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
     }));
   }, [visibleMembers]);
 
-  const handleEditClick = () => {
-    if (dashboardId) router.push(`/dashboard/${dashboardId}/edit`);
-  };
-
   if (!isMounted) {
     return (
       <header className="bg-black-900 border-black-800 fixed top-0 right-0 z-30 h-12.5 w-full border-b-2 md:h-15" />
@@ -60,10 +70,11 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
 
   return (
     <header className="bg-black-900 font-pretendard border-black-800 fixed top-0 right-0 z-30 flex h-12.5 w-full items-center justify-between border-b-2 px-3 md:h-15 md:justify-end md:px-6 md:pl-60 lg:pl-90">
-      {" "}
+      {/* 모바일 여백 */}
       <div className="flex-1 md:hidden" />
+
       <div className="flex items-center gap-7.5 md:gap-8.5 lg:gap-12.5">
-        {/* 아바타 리스트 영역 */}
+        {/* 아바타 그룹 */}
         <div className="flex items-center">
           {membersWithColors.map((member, index) => (
             <div
@@ -78,7 +89,6 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
                 index !== 0 ? "-ml-2" : ""
               } md:h-8.5 md:w-8.5 md:${index !== 0 ? "-ml-3.25" : ""} cursor-pointer overflow-hidden hover:z-20 hover:-translate-y-1 hover:border-white`}
             >
-              {/* API 명세서의 profileImageUrl 적용 */}
               {member.profileImageUrl && member.profileImageUrl !== "string" ? (
                 <Image
                   src={member.profileImageUrl}
@@ -104,7 +114,7 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
 
         <div className="bg-black-700 h-6 w-px shrink-0" />
 
-        {/* 버튼 영역 */}
+        {/* 버튼 세트 */}
         <div className="flex h-7.5 shrink-0 items-center gap-2.5 md:h-auto md:w-auto md:gap-4">
           <button
             onClick={handleEditClick}
@@ -120,7 +130,10 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
             <span className="hidden text-sm font-medium md:inline">관리</span>
           </button>
 
-          <button className="group flex h-7.5 items-center justify-center text-gray-300 transition hover:text-white md:gap-2">
+          <button
+            onClick={handleInviteClick}
+            className="group flex h-7.5 items-center justify-center text-gray-300 transition hover:text-white md:gap-2"
+          >
             <Image
               src={iconShare}
               alt="share"
