@@ -64,12 +64,12 @@ export function DashboardHeader({ members, totalCount }: DashboardHeaderProps) {
 
   if (!isMounted) {
     return (
-      <header className="bg-black-900 border-black-800 fixed top-0 right-0 z-30 h-12.5 w-full border-b-2 md:h-15" />
+      <header className="bg-background border-black-800 fixed top-0 right-0 z-30 h-12.5 w-full border-b-2 md:h-15" />
     );
   }
 
   return (
-    <header className="bg-black-900 font-pretendard border-black-800 fixed top-0 right-0 z-30 flex h-12.5 w-full items-center justify-between border-b-2 px-3 md:h-15 md:justify-end md:px-6 md:pl-60 lg:pl-90">
+    <header className="bg-background font-pretendard border-black-700 fixed top-0 right-0 z-30 flex h-12.5 w-full items-center justify-between border-b-2 px-3 md:h-15 md:justify-end md:px-6 md:pl-60 lg:pl-90">
       {/* 모바일 여백 */}
       <div className="flex-1 md:hidden" />
 
