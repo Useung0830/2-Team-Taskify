@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 // [수정] dashboardId 추출을 위해 필요한 훅 추가
@@ -9,6 +8,7 @@ import { getCardList } from "@/api/data";
 
 import { ColumnCard } from "./ColumnCard";
 import { ColumnListHeader } from "./ColumnListHeader";
+import { NoCard } from "./NoCard";
 
 interface ColumnList {
   id: number;
@@ -30,8 +30,8 @@ interface GetCardListResponse {
   description: string;
   tags: string[];
   dueDate: string;
-  assignee: Assignee;
-  imageUrl: string;
+  assignee?: Assignee;
+  imageUrl?: string;
   teamId: string;
   columnId: number;
   createdAt: string;
@@ -79,10 +79,22 @@ export function ColumnList({ column }: { column: ColumnList }) {
       if (coldata && coldata.cards) {
         setTotalCount(coldata.totalCount);
         setCardList((prev) => {
-          const updated = [...prev, ...coldata.cards];
+          const formattedCards = coldata.cards.map((card) => ({
+            ...card,
+            assignee: card.assignee
+              ? {
+                  ...card.assignee,
+                  profileImageUrl: card.assignee.profileImageUrl ?? "",
+                }
+              : card.assignee,
+          }));
+
+          const updated = [...prev, ...formattedCards];
+
           if (updated.length >= coldata.totalCount) {
             setHasMore(false);
           }
+
           return updated;
         });
 
@@ -135,10 +147,11 @@ export function ColumnList({ column }: { column: ColumnList }) {
   }, [isLoading, hasMore]);
 
   return (
-    <div className="flex w-full flex-col gap-5 md:mx-10 lg:mx-0">
+    <div className="flex min-w-83.5 flex-col gap-5 md:mx-10 lg:mx-0">
       <ColumnListHeader
         title={title}
         contentCount={totalCount}
+        columnId={id}
         // [수정] 추출한 dashboardId를 Header에 전달
         dashboardId={dashboardId}
         /**
@@ -147,17 +160,20 @@ export function ColumnList({ column }: { column: ColumnList }) {
         //@TODO 컬럼 수정 모달 완성되면 다시연결
         // onSettingClick={handleOpenEdit}
       />
-      {cardList?.map((colCard) => (
-        <Link key={colCard.id} href={`/card/${colCard.id}`}>
+      {cardList.length === 0 ? (
+        <NoCard />
+      ) : (
+        cardList?.map((colCard) => (
           <ColumnCard
+            key={colCard.id}
             cardTitle={colCard.title}
-            // [참고] 필요시 아래 주석들을 해제하여 데이터 연결
-            // tags={colCard.tags}
-            // creator={colCard.assignee.nickname}
-            // imgSrc={colCard.imageUrl}
+            duedate={colCard.dueDate}
+            tags={colCard.tags}
+            creator={colCard.assignee?.nickname}
+            imgSrc={colCard.imageUrl}
           />
-        </Link>
-      ))}
+        ))
+      )}
       {/* observer */}
       <div ref={observerTarget}></div>
     </div>
