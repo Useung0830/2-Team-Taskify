@@ -1,6 +1,5 @@
 "use client";
 
-// import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 // [수정] dashboardId 추출을 위해 필요한 훅 추가
@@ -9,6 +8,7 @@ import { getCardList } from "@/api/data";
 
 import { ColumnCard } from "./ColumnCard";
 import { ColumnListHeader } from "./ColumnListHeader";
+import { NoCard } from "./NoCard";
 
 interface ColumnList {
   id: number;
@@ -30,7 +30,7 @@ interface GetCardListResponse {
   title: string;
   description: string;
   tags: string[];
-  dueDate?: string;
+  dueDate: string;
   assignee?: Assignee;
   imageUrl?: string;
   teamId: string;
@@ -140,6 +140,7 @@ export function ColumnList({ column }: { column: ColumnList }) {
       <ColumnListHeader
         title={title}
         contentCount={totalCount}
+        columnId={id}
         // [수정] 추출한 dashboardId를 Header에 전달
         dashboardId={dashboardId}
         /**
@@ -148,15 +149,20 @@ export function ColumnList({ column }: { column: ColumnList }) {
         //@TODO 컬럼 수정 모달 완성되면 다시연결
         // onSettingClick={handleOpenEdit}
       />
-      {cardList?.map((colCard) => (
-        <ColumnCard
-          key={colCard.id}
-          cardTitle={colCard.title}
-          tags={colCard.tags}
-          creator={colCard.assignee?.nickname}
-          imgSrc={colCard.imageUrl}
-        />
-      ))}
+      {cardList.length === 0 ? (
+        <NoCard />
+      ) : (
+        cardList?.map((colCard) => (
+          <ColumnCard
+            key={colCard.id}
+            cardTitle={colCard.title}
+            duedate={colCard.dueDate}
+            tags={colCard.tags}
+            creator={colCard.assignee?.nickname}
+            imgSrc={colCard.imageUrl}
+          />
+        ))
+      )}
       {/* observer */}
       <div ref={observerTarget}></div>
     </div>
