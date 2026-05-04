@@ -19,6 +19,7 @@ interface ColumnList {
 }
 
 interface Assignee {
+  // 프로필 미설정 시 API에서 null을 반환하기에 타입을 null까지 확장하여 타입 불일치 문제 해결
   profileImageUrl: string | null;
   nickname: string;
   id: number;
