@@ -13,7 +13,7 @@ import { HashtagIcon } from "@/assets/dashboard/ic-colorchips";
 import { ColumnAdd } from "./_components/ColumnAdd";
 import { ColumnList } from "./_components/ColumnList";
 
-// [참고] 인터페이스 이름은 컴포넌트명(ColumnList)과 중복되지 않게 'Column'으로 사용하는 것이 관례상 좋습니다.
+// [참고] 인터페이스 이름은 컴포넌트명(ColumnList)과 중복되지 않게 'Column'으로 변경.
 export interface Column {
   id: number;
   title: string;
