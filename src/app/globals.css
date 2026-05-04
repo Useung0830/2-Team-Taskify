@@ -27,6 +27,9 @@
   --color-modal-background: #242429;
   --color-stroke: #676975;
 
+  --color-input-autofill: #d8d9da; /* [추가] InputFiled 자동완성 스타일 */
+  --color-input-autofill-text: #000000; /* [추가] InputFiled 자동완성 스타일 */
+
   --color-black-900: #131215;
   --color-black-800: #201f23;
   --color-black-700: #262629;
@@ -93,5 +96,26 @@
   }
   &::-webkit-scrollbar-track {
     background-color: transparent;
+  }
+}
+
+/* [추가] 클래스 InputFiled 자동완성 스타일 */
+@layer utilities {
+  .autofill-field:-webkit-autofill,
+  .autofill-field:-webkit-autofill:hover,
+  .autofill-field:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--color-input-autofill) inset;
+    -webkit-text-fill-color: var(--color-input-autofill-text);
+    caret-color: var(--color-input-autofill-text);
+    font-weight: 500;
+  }
+  /* [수정] 자동완성에서 wrapper 전체를 autofill색으로 채워 네모박스 안 보이게 */
+  .autofill-wrapper:has(input:-webkit-autofill),
+  .autofill-wrapper:has(input:-webkit-autofill):focus-within {
+    background-color: var(--color-input-autofill);
+    color: var(--color-input-autofill-text);
+    outline-style: solid;
+    outline-color: #5a8f7b; /* [추가] 자동완성 시 테두리 색상 로그인/회원가입 버튼 색상하고 통일감 주기 위해 추가  */
+    outline-width: 1.8px;
   }
 }

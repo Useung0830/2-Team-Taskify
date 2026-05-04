@@ -19,6 +19,8 @@ export function InputWrapper({ children, className }: InputWrapperProps) {
   return (
     <div
       className={cn(
+        /* [추가] InputFiled 자동완성 스타일 */
+        "autofill-wrapper",
         InputWrapperStyles({ inputSize, error: !!errorMessage, isDisabled }),
         className
       )}
