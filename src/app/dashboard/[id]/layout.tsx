@@ -19,19 +19,24 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex h-screen w-full bg-[#1B1A1F]">
-      <aside className="z-30 w-64 flex-shrink-0 border-r border-gray-800">
+      <aside className="z-30 hidden w-64 flex-shrink-0 md:block">
         <SideMenu />
       </aside>
 
       <div className="flex flex-1 flex-col overflow-hidden">
-        <header className="z-20 border-b border-gray-800">
+        <header className="z-20 w-full flex-shrink-0 bg-[#1B1A1F]">
           <DashboardHeader
             members={memberData.members}
             totalCount={memberData.totalCount}
           />
         </header>
 
-        <main className="flex-1 overflow-y-auto bg-[#1B1A1F]">{children}</main>
+        <main className="flex-1 overflow-y-auto bg-[#1B1A1F] pt-14">
+          <div className="mx-auto h-full w-full max-w-7xl px-4 lg:px-8">
+            {children}
+            <div className="h-20" />
+          </div>
+        </main>
       </div>
 
       {modal}
