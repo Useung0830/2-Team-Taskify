@@ -1,19 +1,19 @@
-import Image, { StaticImageData } from "next/image";
+import Image from "next/image";
 
 import { BadgeContainer } from "@/components/Badge/BadgeContainer";
-
-import { Profile } from "../../../../components/Profile";
+import { Profile } from "@/components/profile/Profile";
 
 interface ColumnCardProps {
   cardTitle: string;
   creator?: string;
-  imgSrc?: StaticImageData;
+  imgSrc?: string;
   tags?: string[];
   descrip?: string;
   onClick?: () => void; // 칼럼 카드 클릭 -> 칼럼 관리 -> 칼럼 수정/삭제 모달을 렌더링 하기 위해 추가
 }
 export function ColumnCard({
   cardTitle,
+  tags,
   creator,
   imgSrc,
   onClick,
@@ -24,7 +24,7 @@ export function ColumnCard({
   return (
     <div
       onClick={handleSetting}
-      className="bg-black-700 flex flex-col gap-5 rounded-[30px] border border-gray-800 p-5 text-gray-100 lg:w-83"
+      className="bg-black-700 flex cursor-pointer flex-col gap-5 rounded-[30px] border border-gray-800 p-5 text-gray-100 lg:w-83"
     >
       {imgSrc && (
         <div className="relative h-40 w-full shrink-0 overflow-hidden rounded-lg">
@@ -33,9 +33,9 @@ export function ColumnCard({
       )}
       <h1 className="text-[18px] font-semibold">{cardTitle}</h1>
       {/* 기능구현할 때는 배지리스트 받아서 처리 */}
-      <BadgeContainer tags={["프로젝트", "상"]} />
+      {tags && <BadgeContainer tags={tags} />}
       <div>2025년 7월 20일</div>
-      <Profile name={creator} />
+      {creator && <Profile name={creator} type="member" />}
     </div>
   );
 }
