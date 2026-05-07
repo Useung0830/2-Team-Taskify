@@ -33,12 +33,12 @@ export function TaskDetailPanel({
           {dashboardName} / {columnName}
         </TaskDetailPanelInfo>
         <TaskDetailPanelInfo label="담당자">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
             {assignee && (
               <ProfileWrapper
                 name={assignee.nickname}
                 imageUrl={assignee.profileImageUrl}
-                profileClassName="h-5 w-5 text-[8px]"
+                profileClassName="h-6 w-6 text-[8px]"
               />
             )}
           </div>
